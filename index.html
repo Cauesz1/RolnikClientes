@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolnik Viagens - Oficial</title>
+    <style>
+        :root {
+            --primary: #f39c12;
+            --dark: #222;
+            --light: #f4f7f6;
+            --white: #ffffff;
+            --text: #444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--white); color: var(--text); overflow-x: hidden; }
+
+        /* HEADER */
+        header {
+            background: var(--dark);
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { color: white; font-weight: bold; font-size: 1.5rem; text-decoration: none; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .logo span { color: var(--primary); font-size: 1.8rem; }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav a { color: #ccc; text-decoration: none; font-size: 0.9rem; transition: 0.3s; font-weight: 500; }
+        nav a:hover { color: var(--primary); }
+
+        /* NAVEGAÇÃO ENTRE PÁGINAS */
+        .page { display: none; min-height: 100vh; padding-bottom: 50px; }
+        .page.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* CARROSSEL (HOME) */
+        .carousel-container {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .slide { height: 450px; display: none; background-size: cover; background-position: center; align-items: center; padding: 0 10%; position: relative; }
+        .slide.active { display: flex; }
+        .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(to right, rgba(0,0,0,0.6), transparent); }
+        .slide-content { position: relative; z-index: 2; color: white; max-width: 500px; }
+        .slide-content h2 { font-size: 2.8rem; line-height: 1.1; margin-bottom: 10px; }
+        .btn-cta { background: var(--primary); color: white; padding: 12px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block; cursor: pointer; border: none; }
+        .arrow { position: absolute; top: 50%; transform: translateY(-50%); background: white; width: 45px; height: 45px; border-radius: 50%; border: none; cursor: pointer; z-index: 10; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); display: flex; justify-content: center; align-items: center; }
+        .prev { left: 20px; } .next { right: 20px; }
+
+        /* GRID GERAL DE CARDS */
+        .section-title { font-size: 2.5rem; text-align: center; margin: 50px 0 30px; color: var(--dark); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 0 8%; }
+        
+        /* CARD ESTILO DESTINOS */
+        .card-destino { position: relative; border-radius: 20px; overflow: hidden; height: 350px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: 0.3s; cursor: pointer; }
+        .card-destino img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card-destino:hover img { transform: scale(1.1); }
+        .card-destino .info-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; }
+
+        /* CARD ESTILO PACOTES */
+        .card-pacote { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.08); border: 1px solid #eee; }
+        .card-pacote img { width: 100%; height: 200px; object-fit: cover; }
+        .pacote-body { padding: 20px; }
+        .price { font-size: 1.8rem; color: var(--primary); font-weight: bold; margin: 10px 0; }
+        .btn-reserva { display: block; text-align: center; background: var(--dark); color: white; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; }
+
+        /* SEÇÃO SOBRE */
+        .sobre-container { display: flex; align-items: center; gap: 50px; padding: 60px 8%; flex-wrap: wrap; }
+        .sobre-img { flex: 1; min-width: 300px; border-radius: 20px; box-shadow: 15px 15px 0 var(--primary); overflow: hidden; }
+        .sobre-img img { width: 100%; display: block; }
+        .sobre-text { flex: 1.2; min-width: 300px; }
+
+        /* FOOTER / CONTATO */
+        .contato-banner { background: var(--dark); color: white; padding: 60px 8%; text-align: center; }
+        .btn-whatsapp { background: #25d366; color: white; padding: 15px 40px; text-decoration: none; border-radius: 30px; display: inline-block; margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')"><span>R</span> ROLNIK</div>
+        <nav>
+            <ul>
+                <li><a href="javascript:void(0)" onclick="showPage('home')">Início</a></li>
+                <li><a href="javascript:void(0)" onclick="showPage('destinos')">Destinos</a></li>
+                <li><a href="javascript:void(0)" onclick="showPage('pacotes')">Pacotes</a></li>
+                <li><a href="javascript:void(0)" onclick="showPage('sobre')">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="home" class="page active">
+        <div class="carousel-container">
+            <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+            <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
+            
+            <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1544750040-4ea9b8a27d38?w=1200');">
+                <div class="overlay"></div>
+                <div class="slide-content">
+                    <h2>Descubra o Brasil com a Rolnik</h2>
+                    <p>Viagens exclusivas para todos os cantos do país.</p><br>
+                    <button class="btn-cta" onclick="showPage('destinos')">Explorar Agora</button>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=1200');">
+                <div class="overlay"></div>
+                <div class="slide-content">
+                    <h2>Roteiros Inesquecíveis</h2>
+                    <p>Crie memórias que durarão para sempre.</p><br>
+                    <button class="btn-cta" onclick="showPage('pacotes')">Ver Pacotes</button>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Destaques</h2>
+        <div class="grid">
+            </div>
+    </main>
+
+    <main id="destinos" class="page">
+        <h2 class="section-title">Nossos Destinos</h2>
+        <div class="grid">
+            </div>
+    </main>
+
+    <main id="pacotes" class="page">
+        <h2 class="section-title">Pacotes Promocionais</h2>
+        <div class="grid">
+            </div>
+    </main>
+
+    <main id="sobre" class="page">
+        <div class="sobre-container">
+            <div class="sobre-img"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800"></div>
+            <div class="sobre-text">
+                <h2>Somos a Rolnik</h2>
+                <p>Nossa missão é conectar pessoas aos lugares mais fascinantes do Brasil. Com um atendimento personalizado e foco em experiências reais, garantimos que cada viagem seja única.</p>
+                <p>Com sede no Paraná, atendemos clientes de todo o país que buscam aventura, cultura e descanso com a segurança que só uma agência especialista pode oferecer.</p>
+            </div>
+        </div>
+    </main>
+
+    <section id="contato" class="contato-banner">
+        <h2>Pronto para a sua próxima aventura?</h2>
+        <p>Fale agora com um dos nossos consultores.</p>
+        <a href="https://wa.me/5541998014319" target="_blank" class="btn-whatsapp">CHAMAR NO WHATSAPP: (41) 99801-4319</a>
+    </section>
+
+    <footer style="text-align: center; padding: 20px; background: #111; color: #666; font-size: 0.8rem;">
+        &copy; 2026 Rolnik Viagens. Todos os direitos reservados.
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function changeSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(() => changeSlide(1), 6000);
+    </script>
+</body>
+</html>
